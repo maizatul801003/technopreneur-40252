@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log Masuk — ENT3101 Asas Keusahawanan</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; background: linear-gradient(135deg, #fff1f9 0%, #e8f4ff 50%, #f0fff4 100%); color: #1f2328; font-size: 14px; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+
+  header { background: linear-gradient(90deg, #f43f8e 0%, #a855f7 50%, #3b82f6 100%); color: #fff; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { font-size: 19px; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.18); }
+
+  .main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+
+  .login-wrap { width: 100%; max-width: 440px; }
+
+  .logo-block { text-align: center; margin-bottom: 28px; }
+  .logo-icon { width: 68px; height: 68px; border-radius: 20px; background: linear-gradient(135deg, #f43f8e, #a855f7); color: #fff; font-size: 24px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; letter-spacing: -1px; box-shadow: 0 4px 16px rgba(168,85,247,.35); }
+  .logo-block h2 { font-size: 22px; font-weight: 800; background: linear-gradient(90deg, #f43f8e, #a855f7, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .logo-block p { font-size: 13px; color: #6b7280; margin-top: 4px; }
+
+  .card { background: rgba(255,255,255,.92); border-radius: 18px; padding: 28px; border: 1.5px solid #f0abfc; box-shadow: 0 4px 24px rgba(168,85,247,.10); }
+
+  .section-label { font-size: 12px; font-weight: 700; color: #a855f7; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 16px; }
+
+  .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+  .role-btn { border: 2px solid #f0abfc; border-radius: 12px; padding: 14px 8px; background: #fdf4ff; cursor: pointer; text-align: center; transition: border-color .15s, background .15s, transform .1s; text-decoration: none; display: block; color: inherit; }
+  .role-btn:hover { border-color: #a855f7; background: #fae8ff; transform: translateY(-2px); }
+  .role-btn .role-icon { font-size: 24px; margin-bottom: 6px; }
+  .role-btn .role-name { font-size: 13px; font-weight: 700; color: #7c3aed; }
+  .role-btn .role-desc { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+
+  .divider { border: none; border-top: 1.5px dashed #f0abfc; margin: 20px 0; }
+
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 12px; font-weight: 700; color: #7c3aed; margin-bottom: 5px; }
+  input[type="text"], input[type="password"] {
+    width: 100%; padding: 10px 13px; border: 1.5px solid #f0abfc; border-radius: 9px;
+    font-size: 14px; font-family: inherit; color: #1f2328; background: #fdf4ff;
+    outline: none;
+  }
+  input[type="text"]:focus, input[type="password"]:focus { border-color: #a855f7; box-shadow: 0 0 0 3px rgba(168,85,247,.15); background: #fff; }
+
+  .btn-login {
+    width: 100%; padding: 12px; background: linear-gradient(90deg, #f43f8e, #a855f7);
+    color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 800;
+    cursor: pointer; letter-spacing: .5px; margin-top: 6px; box-shadow: 0 4px 14px rgba(168,85,247,.35);
+  }
+  .btn-login:hover { background: linear-gradient(90deg, #db2777, #9333ea); }
+
+  .hint-box { background: #fdf4ff; border: 1.5px solid #f0abfc; border-radius: 10px; padding: 12px 14px; margin-top: 18px; }
+  .hint-box p { font-size: 12px; color: #7c3aed; margin-bottom: 4px; }
+  .hint-box strong { color: #6d28d9; }
+
+  .quick-links { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .quick-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 15px; border-radius: 12px; border: 1.5px solid #f0abfc;
+    text-decoration: none; color: #1f2328; background: rgba(255,255,255,.85);
+    font-size: 13px; font-weight: 600; transition: transform .1s, background .15s;
+  }
+  .quick-link:hover { background: #fdf4ff; border-color: #a855f7; transform: translateX(3px); }
+  .quick-link .ql-left { display: flex; align-items: center; gap: 10px; }
+  .quick-link .ql-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .quick-link .ql-arrow { font-size: 18px; color: #a855f7; font-weight: 700; }
+
+  footer { text-align: center; color: #9ca3af; font-size: 12px; padding: 20px 0 28px; border-top: 1.5px dashed #f0abfc; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div style="font-size:11px;opacity:.75;margin-bottom:2px;">✨ SISTEM PENGURUSAN KURSUS</div>
+    <h1>ENT3101 — Asas Keusahawanan</h1>
+    <div style="font-size:12px;opacity:.8;margin-top:2px;">Semester 1, Sesi 2026/2027</div>
+  </div>
+  <div style="font-size:12px;opacity:.8;">🏫 Politeknik Malaysia</div>
+</header>
+
+<div class="main">
+  <div class="login-wrap">
+
+    <div class="logo-block">
+      <div class="logo-icon">🚀</div>
+      <h2>Selamat Datang! 👋</h2>
+      <p>Sila pilih peranan dan masukkan maklumat log masuk anda.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-label">🎯 Pilih Peranan Anda</div>
+      <div class="role-grid">
+        <a href="dashboard-pelajar.html" class="role-btn">
+          <div class="role-icon">🎓</div>
+          <div class="role-name">Pelajar</div>
+          <div class="role-desc">Lihat markah &amp; tugasan</div>
+        </a>
+        <a href="dashboard-pensyarah.html" class="role-btn">
+          <div class="role-icon">👨‍🏫</div>
+          <div class="role-name">Pensyarah</div>
+          <div class="role-desc">Urus kelas &amp; pelajar</div>
+        </a>
+        <a href="dashboard-pentadbir.html" class="role-btn">
+          <div class="role-icon">🛡️</div>
+          <div class="role-name">Pentadbir</div>
+          <div class="role-desc">Laporan &amp; pengurusan</div>
+        </a>
+      </div>
+
+      <hr class="divider">
+
+      <div class="form-group">
+        <label for="userid">No. Matrik / ID Staf</label>
+        <input type="text" id="userid" placeholder="Contoh: 2023456789">
+      </div>
+      <div class="form-group">
+        <label for="password">Kata Laluan</label>
+        <input type="password" id="password" placeholder="Masukkan kata laluan">
+      </div>
+
+      <button class="btn-login">🚀 Log Masuk Sekarang</button>
+
+      <div class="hint-box">
+        <p>🎓 <strong>Pelajar:</strong> No. Matrik &amp; tarikh lahir (DDMMYYYY)</p>
+        <p>👨‍🏫 <strong>Pensyarah / Pentadbir:</strong> ID staf &amp; kata laluan e-mel rasmi</p>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <a href="nota-dee40252.html" class="quick-link">
+        <div class="ql-left">
+          <div class="ql-icon" style="background:#dbeafe;">📚</div>
+          <span>Nota Kursus DEE40252 — Asas Keusahawanan</span>
+        </div>
+        <span class="ql-arrow">›</span>
+      </a>
+      <a href="dashboard-pelajar.html" class="quick-link">
+        <div class="ql-left">
+          <div class="ql-icon" style="background:#dcfce7;">🎓</div>
+          <span>Dashboard Pelajar</span>
+        </div>
+        <span class="ql-arrow">›</span>
+      </a>
+      <a href="dashboard-pensyarah.html" class="quick-link">
+        <div class="ql-left">
+          <div class="ql-icon" style="background:#fef3c7;">👨‍🏫</div>
+          <span>Dashboard Pensyarah</span>
+        </div>
+        <span class="ql-arrow">›</span>
+      </a>
+      <a href="dashboard-pentadbir.html" class="quick-link">
+        <div class="ql-left">
+          <div class="ql-icon" style="background:#f3e8ff;">🛡️</div>
+          <span>Dashboard Pentadbir</span>
+        </div>
+        <span class="ql-arrow">›</span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  🌟 ENT3101 Asas Keusahawanan &mdash; Politeknik Malaysia &nbsp;|&nbsp; Semester 1, Sesi 2026/2027 🌟<br>
+  <span style="font-size:11px;">Made with IBM Bob</span>
+</footer>
+
+</body>
+</html>

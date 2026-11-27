@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nota Kursus DEE40252 — Asas Keusahawanan</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; background: #f0f2f5; color: #1f2328; font-size: 14px; line-height: 1.7; }
+  header { background: #1e3a5f; color: #fff; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { font-size: 19px; font-weight: 700; }
+  .back-btn { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+  .back-btn:hover { background: rgba(255,255,255,.25); }
+  .container { max-width: 860px; margin: 24px auto; padding: 0 20px; }
+  /* Intro card */
+  .intro-card { background: #fff; border-radius: 10px; padding: 20px 24px; border: 1px solid #e5e7eb; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 20px; }
+  .intro-icon { font-size: 36px; line-height: 1; }
+  .intro-card h2 { font-size: 16px; font-weight: 700; color: #1e3a5f; }
+  .intro-card p { font-size: 13px; color: #57606a; margin-top: 4px; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tag { background: #dbeafe; color: #2563eb; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 600; }
+  /* Progress overview */
+  .progress-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 24px; }
+  .prog-chip { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 8px; text-align: center; cursor: pointer; transition: border-color .15s; }
+  .prog-chip:hover { border-color: #3b82d4; }
+  .prog-chip.done { border-color: #16a34a; background: #f0fdf4; }
+  .prog-chip .chip-num { font-size: 18px; font-weight: 800; color: #1e3a5f; }
+  .prog-chip .chip-label { font-size: 10px; color: #57606a; margin-top: 2px; }
+  .prog-chip.done .chip-num { color: #16a34a; }
+  /* Accordion */
+  .accordion { display: flex; flex-direction: column; gap: 12px; }
+  .acc-item { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
+  .acc-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; cursor: pointer; user-select: none; }
+  .acc-header:hover { background: #f7f8fa; }
+  .acc-title { display: flex; align-items: center; gap: 12px; }
+  .bab-num { background: #1e3a5f; color: #fff; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 700; min-width: 52px; text-align: center; }
+  .acc-title h3 { font-size: 14px; font-weight: 700; color: #1e3a5f; }
+  .acc-title p { font-size: 11px; color: #57606a; }
+  .acc-arrow { font-size: 18px; color: #57606a; transition: transform .2s; }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+  .acc-body { display: none; padding: 0 20px 20px; border-top: 1px solid #f0f2f5; }
+  .acc-item.open .acc-body { display: block; }
+  /* Note content styles */
+  .note-section { margin-top: 16px; }
+  .note-section h4 { font-size: 13px; font-weight: 700; color: #1e3a5f; margin-bottom: 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+  .note-section ul { list-style: none; display: flex; flex-direction: column; gap: 5px; padding-left: 0; }
+  .note-section ul li::before { content: "▸ "; color: #3b82d4; font-size: 11px; }
+  .note-section ul li { font-size: 13px; padding-left: 14px; position: relative; }
+  .note-section ul li::before { position: absolute; left: 0; }
+  .definition-box { background: #eff6ff; border-left: 4px solid #3b82d4; border-radius: 0 6px 6px 0; padding: 10px 14px; margin: 10px 0; font-size: 13px; }
+  .definition-box strong { color: #1e3a5f; display: block; margin-bottom: 2px; }
+  .example-box { background: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 0 6px 6px 0; padding: 10px 14px; margin: 10px 0; font-size: 13px; }
+  .example-box strong { color: #16a34a; display: block; margin-bottom: 2px; }
+  .table-simple { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .table-simple th { background: #f7f8fa; color: #57606a; font-weight: 600; text-align: left; padding: 7px 10px; border-bottom: 1px solid #e5e7eb; }
+  .table-simple td { padding: 7px 10px; border-bottom: 1px solid #f0f2f5; }
+  .table-simple tr:last-child td { border-bottom: none; }
+  .pill { border-radius: 20px; padding: 2px 8px; font-size: 10px; font-weight: 600; display: inline-block; }
+  .pill-blue { background: #dbeafe; color: #2563eb; }
+  .pill-green { background: #dcfce7; color: #16a34a; }
+  .pill-orange { background: #fef3c7; color: #d97706; }
+  .pill-purple { background: #ede9fe; color: #7c5cd8; }
+  footer { text-align: center; color: #57606a; font-size: 12px; padding: 24px 0 32px; border-top: 1px solid #e5e7eb; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div style="font-size:11px;opacity:.6;margin-bottom:2px;">NOTA KURSUS</div>
+    <h1>DEE40252 — Asas Keusahawanan</h1>
+    <div style="font-size:12px;opacity:.7;margin-top:2px;">Politeknik Malaysia &nbsp;|&nbsp; Semester 1, Sesi 2026/2027</div>
+  </div>
+  <a href="dashboard-pelajar.html" class="back-btn">← Kembali ke Dashboard</a>
+</header>
+
+<div class="container">
+
+  <!-- Intro -->
+  <div class="intro-card">
+    <div class="intro-icon">📚</div>
+    <div>
+      <h2>Nota Kuliah Lengkap — DEE40252 Asas Keusahawanan</h2>
+      <p>Nota ini merangkumi 6 bab utama silibus politeknik Malaysia. Klik pada setiap bab untuk membaca nota, definisi, dan contoh.</p>
+      <div class="tags">
+        <span class="tag">6 Bab</span>
+        <span class="tag">Politeknik Malaysia</span>
+        <span class="tag">Sem 1 2026/2027</span>
+        <span class="tag">Dr. Amirul Hisham</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress Chips -->
+  <div class="progress-row">
+    <div class="prog-chip done"><div class="chip-num">B1</div><div class="chip-label">Konsep</div></div>
+    <div class="prog-chip done"><div class="chip-num">B2</div><div class="chip-label">Peluang</div></div>
+    <div class="prog-chip done"><div class="chip-num">B3</div><div class="chip-label">Pelan</div></div>
+    <div class="prog-chip done"><div class="chip-num">B4</div><div class="chip-label">Pemasaran</div></div>
+    <div class="prog-chip done"><div class="chip-num">B5</div><div class="chip-label">Kewangan</div></div>
+    <div class="prog-chip done"><div class="chip-num">B6</div><div class="chip-label">Undang²</div></div>
+  </div>
+
+  <!-- Accordion -->
+  <div class="accordion">
+
+    <!-- BAB 1 -->
+    <div class="acc-item open" id="bab1">
+      <div class="acc-header" onclick="toggle('bab1')">
+        <div class="acc-title">
+          <span class="bab-num">BAB 1</span>
+          <div>
+            <h3>Konsep Keusahawanan</h3>
+            <p>Definisi, ciri-ciri usahawan, jenis-jenis perniagaan</p>
+          </div>
+        </div>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body">
+
+        <div class="note-section">
+          <h4>1.1 Definisi Keusahawanan</h4>
+          <div class="definition-box">
+            <strong>Keusahawanan</strong>
+            Proses mengenal pasti peluang, mengumpul sumber, dan mengambil risiko untuk mencipta nilai dalam bentuk barangan atau perkhidmatan baharu.
+          </div>
+          <div class="definition-box">
+            <strong>Usahawan</strong>
+            Individu yang mengenal pasti peluang perniagaan, mengurus sumber, menanggung risiko, dan mendapat keuntungan daripada aktiviti perniagaan.
+          </div>
+        </div>
+
+        <div class="note-section">
+          <h4>1.2 Ciri-Ciri Usahawan Berjaya</h4>
+          <ul>
+            <li>Berkeyakinan diri dan berani mengambil risiko yang terkawal</li>
+            <li>Kreatif dan inovatif dalam mengenal pasti peluang</li>
+            <li>Berdedikasi tinggi dan sanggup bekerja keras</li>
+            <li>Mempunyai kemahiran kepimpinan dan komunikasi</li>
+            <li>Berorientasikan matlamat (goal-oriented)</li>
+            <li>Fleksibel dan mampu menyesuaikan diri dengan perubahan</li>
+            <li>Mempunyai kemahiran membuat keputusan yang tepat</li>
+          </ul>
+        </div>
+
+        <div class="note-section">
+          <h4>1.3 Jenis-Jenis Perniagaan</h4>
+          <table class="table-simple">
+            <thead><tr><th>Jenis</th><th>Penerangan</th><th>Contoh</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill pill-blue">Milikan Tunggal</span></td><td>Dimiliki &amp; diurus oleh seorang individu</td><td>Kedai runcit, kedai gunting</td></tr>
+              <tr><td><span class="pill pill-green">Perkongsian</span></td><td>Dimiliki 2–20 orang rakan kongsi</td><td>Firma guaman, firma akauntan</td></tr>
+              <tr><td><span class="pill pill-orange">Syarikat Sendirian Berhad (Sdn. Bhd.)</span></td><td>Entiti berasingan, 1–50 pemegang saham</td><td>Syarikat binaan, IT</td></tr>
+              <tr><td><span class="pill pill-purple">Syarikat Berhad (Bhd.)</span></td><td>Saham boleh diperdagangkan secara awam</td><td>Petronas, Maybank</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="example-box">
+          <strong>Contoh Usahawan Malaysia Yang Berjaya</strong>
+          Tan Sri Syed Mokhtar Al-Bukhary — bermula dengan perniagaan kecil, kini memiliki pelbagai konglomerat dalam sektor pertanian, pengangkutan, dan hartanah.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BAB 2 -->
+    <div class="acc-item" id="bab2">
+      <div class="acc-header" onclick="toggle('bab2')">
+        <div class="acc-title">
+          <span class="bab-num">BAB 2</span>
+          <div>
+            <h3>Peluang Perniagaan</h3>
+            <p>Cara mengenal pasti peluang, analisis SWOT, persekitaran perniagaan</p>
+          </div>
+        </div>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body">
+
+        <div class="note-section">
+          <h4>2.1 Cara Mengenal Pasti Peluang Perniagaan</h4>
+          <ul>
+            <li>Memerhati keperluan dan masalah dalam kehidupan harian</li>
+            <li>Membaca trend semasa (media sosial, majalah perniagaan)</li>
+            <li>Menemu bual pelanggan berpotensi</li>
+            <li>Menganalisis pesaing dan jurang pasaran (market gap)</li>
+            <li>Menghadiri pameran perniagaan dan seminar keusahawanan</li>
+            <li>Memanfaatkan teknologi baharu (AI, e-dagang)</li>
+          </ul>
+        </div>
+
+        <div class="note-section">
+          <h4>2.2 Analisis SWOT</h4>
+          <table class="table-simple">
+            <thead><tr><th>Faktor</th><th>Penerangan</th><th>Contoh</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill pill-green">S — Kekuatan</span></td><td>Kelebihan dalaman perniagaan</td><td>Produk unik, harga kompetitif</td></tr>
+              <tr><td><span class="pill pill-orange">W — Kelemahan</span></td><td>Kelemahan dalaman yang perlu diperbaiki</td><td>Modal terhad, kurang pengalaman</td></tr>
+              <tr><td><span class="pill pill-blue">O — Peluang</span></td><td>Faktor luaran yang menguntungkan</td><td>Pasaran berkembang, sokongan kerajaan</td></tr>
+              <tr><td><span class="pill pill-purple">T — Ancaman</span></td><td>Faktor luaran yang memberi risiko</td><td>Pesaing kuat, kenaikan kos bahan</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-section">
+          <h4>2.3 Persekitaran Perniagaan (Faktor PESTLE)</h4>
+          <ul>
+            <li><strong>P</strong>olitical — Dasar kerajaan, kestabilan politik</li>
+            <li><strong>E</strong>conomic — Kadar faedah, inflasi, pendapatan per kapita</li>
+            <li><strong>S</strong>ocial — Demografi, budaya, gaya hidup pengguna</li>
+            <li><strong>T</strong>echnological — Inovasi, automasi, digitalisasi</li>
+            <li><strong>L</strong>egal — Undang-undang perniagaan, peraturan SSM</li>
+            <li><strong>E</strong>nvironmental — Kelestarian alam, peraturan alam sekitar</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <strong>Contoh Peluang Perniagaan Semasa Malaysia</strong>
+          Peningkatan penggunaan e-dagang pasca-COVID membuka peluang besar dalam bidang logistik, penghantaran makanan, dan perkhidmatan digital.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BAB 3 -->
+    <div class="acc-item" id="bab3">
+      <div class="acc-header" onclick="toggle('bab3')">
+        <div class="acc-title">
+          <span class="bab-num">BAB 3</span>
+          <div>
+            <h3>Pelan Perniagaan</h3>
+            <p>Komponen pelan perniagaan, struktur, cara menulis</p>
+          </div>
+        </div>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body">
+
+        <div class="note-section">
+          <h4>3.1 Definisi &amp; Kepentingan Pelan Perniagaan</h4>
+          <div class="definition-box">
+            <strong>Pelan Perniagaan</strong>
+            Dokumen bertulis yang menerangkan matlamat perniagaan, strategi, pasaran sasaran, dan unjuran kewangan — digunakan untuk mendapatkan pembiayaan dan panduan operasi.
+          </div>
+          <ul>
+            <li>Membantu mendapatkan pinjaman atau pelaburan</li>
+            <li>Sebagai panduan hala tuju perniagaan</li>
+            <li>Membantu mengenal pasti potensi masalah lebih awal</li>
+            <li>Alat pengukuran prestasi perniagaan</li>
+          </ul>
+        </div>
+
+        <div class="note-section">
+          <h4>3.2 Komponen Utama Pelan Perniagaan</h4>
+          <table class="table-simple">
+            <thead><tr><th>#</th><th>Komponen</th><th>Kandungan</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Ringkasan Eksekutif</strong></td><td>Gambaran keseluruhan perniagaan (1–2 muka surat)</td></tr>
+              <tr><td>2</td><td><strong>Latar Belakang Syarikat</strong></td><td>Sejarah, visi, misi, objektif</td></tr>
+              <tr><td>3</td><td><strong>Analisis Pasaran</strong></td><td>Pasaran sasaran, analisis pesaing, SWOT</td></tr>
+              <tr><td>4</td><td><strong>Pelan Pemasaran</strong></td><td>Strategi 4P, saluran pemasaran</td></tr>
+              <tr><td>5</td><td><strong>Pelan Operasi</strong></td><td>Proses pengeluaran, lokasi, peralatan</td></tr>
+              <tr><td>6</td><td><strong>Pelan Kewangan</strong></td><td>Unjuran pendapatan, kos, aliran tunai</td></tr>
+              <tr><td>7</td><td><strong>Pelan Pengurusan</strong></td><td>Carta organisasi, tanggungjawab pasukan</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="example-box">
+          <strong>Tip: Format Ringkasan Eksekutif</strong>
+          Tulis ringkasan eksekutif SELEPAS semua bahagian lain siap. Ia harus merangkumi: nama perniagaan, produk/perkhidmatan, pasaran sasaran, jumlah modal diperlukan, dan jangkaan pulangan.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BAB 4 -->
+    <div class="acc-item" id="bab4">
+      <div class="acc-header" onclick="toggle('bab4')">
+        <div class="acc-title">
+          <span class="bab-num">BAB 4</span>
+          <div>
+            <h3>Strategi Pemasaran</h3>
+            <p>Konsep 4P, segmentasi pasaran, pemasaran digital</p>
+          </div>
+        </div>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body">
+
+        <div class="note-section">
+          <h4>4.1 Konsep Pemasaran 4P</h4>
+          <table class="table-simple">
+            <thead><tr><th>Elemen</th><th>Penerangan</th><th>Pertimbangan</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill pill-blue">Product (Produk)</span></td><td>Barangan/perkhidmatan yang ditawarkan</td><td>Kualiti, reka bentuk, jenama, pembungkusan</td></tr>
+              <tr><td><span class="pill pill-green">Price (Harga)</span></td><td>Nilai yang dikenakan kepada pelanggan</td><td>Strategi harga: cost-plus, penetapan, skimming</td></tr>
+              <tr><td><span class="pill pill-orange">Place (Tempat)</span></td><td>Saluran pengedaran produk</td><td>Kedai fizikal, e-dagang, dropship</td></tr>
+              <tr><td><span class="pill pill-purple">Promotion (Promosi)</span></td><td>Aktiviti komunikasi kepada pelanggan</td><td>Iklan, media sosial, diskaun, pameran</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-section">
+          <h4>4.2 Segmentasi Pasaran</h4>
+          <ul>
+            <li><strong>Demografi</strong> — Umur, jantina, pendapatan, tahap pendidikan</li>
+            <li><strong>Geografi</strong> — Negeri, bandar, luar bandar</li>
+            <li><strong>Psikografi</strong> — Gaya hidup, nilai, minat</li>
+            <li><strong>Tingkah Laku</strong> — Tabiat membeli, kesetiaan jenama</li>
+          </ul>
+        </div>
+
+        <div class="note-section">
+          <h4>4.3 Pemasaran Digital</h4>
+          <ul>
+            <li><strong>Media Sosial</strong> — Facebook, Instagram, TikTok (organik &amp; berbayar)</li>
+            <li><strong>SEO</strong> — Pengoptimuman enjin carian untuk laman web</li>
+            <li><strong>E-mel Pemasaran</strong> — Newsletter, promosi terus ke inbox pelanggan</li>
+            <li><strong>E-dagang</strong> — Shopee, Lazada, laman web sendiri</li>
+            <li><strong>Influencer Marketing</strong> — Kerjasama dengan pengikut ramai</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <strong>Contoh Strategi 4P: Produk Air Mineral Tempatan</strong>
+          Produk: Botol kaca 500ml boleh guna semula | Harga: RM3.50 (premium) | Tempat: Pasaraya, app penghantaran | Promosi: Iklan Instagram, kerjasama kafe-kafe hipster
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BAB 5 -->
+    <div class="acc-item" id="bab5">
+      <div class="acc-header" onclick="toggle('bab5')">
+        <div class="acc-title">
+          <span class="bab-num">BAB 5</span>
+          <div>
+            <h3>Pengurusan Kewangan Usahawan</h3>
+            <p>Aliran tunai, penyata untung rugi, belanjawan, sumber pembiayaan</p>
+          </div>
+        </div>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body">
+
+        <div class="note-section">
+          <h4>5.1 Penyata Kewangan Asas</h4>
+          <table class="table-simple">
+            <thead><tr><th>Penyata</th><th>Fungsi</th><th>Kandungan</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Penyata Untung Rugi</strong></td><td>Ukur prestasi kewangan</td><td>Jualan - Kos = Untung Bersih</td></tr>
+              <tr><td><strong>Penyata Aliran Tunai</strong></td><td>Jejaki wang masuk &amp; keluar</td><td>Aliran operasi, pelaburan, pembiayaan</td></tr>
+              <tr><td><strong>Kunci Kira-Kira</strong></td><td>Gambaran nilai perniagaan</td><td>Aset = Liabiliti + Ekuiti</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-section">
+          <h4>5.2 Aliran Tunai (Cash Flow)</h4>
+          <ul>
+            <li><strong>Wang Masuk (Inflow)</strong> — Jualan tunai, penerimaan hutang, pinjaman</li>
+            <li><strong>Wang Keluar (Outflow)</strong> — Bayaran sewa, gaji, bahan mentah, utiliti</li>
+            <li><strong>Aliran Tunai Bersih</strong> = Wang Masuk − Wang Keluar</li>
+            <li>Aliran tunai positif = Perniagaan sihat</li>
+            <li>Aliran tunai negatif = Risiko — perlu tindakan segera</li>
+          </ul>
+        </div>
+
+        <div class="note-section">
+          <h4>5.3 Sumber Pembiayaan Perniagaan</h4>
+          <ul>
+            <li><strong>Modal Sendiri</strong> — Simpanan peribadi, keluarga, rakan</li>
+            <li><strong>Pinjaman Bank</strong> — SME Bank, Bank Rakyat, CIMB</li>
+            <li><strong>Geran Kerajaan</strong> — TEKUN, PUNB, YUM, Amanah Ikhtiar Malaysia</li>
+            <li><strong>Modal Teroka (VC)</strong> — Pelaburan daripada pelabur luar</li>
+            <li><strong>Pembiayaan Kumpul Wang (Crowdfunding)</strong> — Pitchln, FundedByMe</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <strong>Formula Mudah: Titik Pulang Modal (Break-Even Point)</strong>
+          Titik Pulang Modal = Kos Tetap ÷ (Harga Jualan per unit − Kos Berubah per unit)<br>
+          Contoh: RM5,000 ÷ (RM20 − RM10) = 500 unit mesti dijual untuk pulang modal
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BAB 6 -->
+    <div class="acc-item" id="bab6">
+      <div class="acc-header" onclick="toggle('bab6')">
+        <div class="acc-title">
+          <span class="bab-num">BAB 6</span>
+          <div>
+            <h3>Undang-Undang Perniagaan</h3>
+            <p>Pendaftaran perniagaan SSM, jenis syarikat, hak &amp; tanggungjawab usahawan</p>
+          </div>
+        </div>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body">
+
+        <div class="note-section">
+          <h4>6.1 Suruhanjaya Syarikat Malaysia (SSM)</h4>
+          <div class="definition-box">
+            <strong>SSM (Suruhanjaya Syarikat Malaysia)</strong>
+            Badan kerajaan yang bertanggungjawab mendaftar dan memantau syarikat &amp; perniagaan di Malaysia di bawah Akta Pendaftaran Perniagaan 1956 dan Akta Syarikat 2016.
+          </div>
+        </div>
+
+        <div class="note-section">
+          <h4>6.2 Proses Pendaftaran Perniagaan</h4>
+          <ul>
+            <li>Daftar nama perniagaan melalui laman web SSM (mySSM.com.my)</li>
+            <li>Pilih jenis perniagaan: Milikan Tunggal / Perkongsian / Syarikat</li>
+            <li>Bayaran pendaftaran: RM30–RM60 (milikan tunggal/perkongsian)</li>
+            <li>Perniagaan berdaftar sah selama 1 tahun dan perlu diperbaharui</li>
+            <li>Syarikat Sdn. Bhd. — modal berbayar minimum RM1</li>
+          </ul>
+        </div>
+
+        <div class="note-section">
+          <h4>6.3 Undang-Undang Berkaitan Perniagaan</h4>
+          <table class="table-simple">
+            <thead><tr><th>Akta</th><th>Skop</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Akta Pendaftaran Perniagaan 1956</strong></td><td>Pendaftaran milikan tunggal &amp; perkongsian</td></tr>
+              <tr><td><strong>Akta Syarikat 2016</strong></td><td>Penubuhan &amp; pengurusan syarikat berhad</td></tr>
+              <tr><td><strong>Akta Perlindungan Pengguna 1999</strong></td><td>Hak pengguna, tanggungjawab peniaga</td></tr>
+              <tr><td><strong>Akta Cukai Pendapatan 1967</strong></td><td>Cukai ke atas pendapatan perniagaan</td></tr>
+              <tr><td><strong>Akta Hak Cipta 1987</strong></td><td>Perlindungan harta intelek &amp; jenama</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-section">
+          <h4>6.4 Tanggungjawab Usahawan</h4>
+          <ul>
+            <li>Mengemukakan penyata kewangan tahunan kepada SSM</li>
+            <li>Membayar cukai pendapatan kepada LHDN tepat pada masa</li>
+            <li>Mendaftar pekerja dengan KWSP dan PERKESO</li>
+            <li>Mematuhi undang-undang pekerjaan (gaji minimum, waktu kerja)</li>
+            <li>Melindungi data pelanggan mengikut PDPA 2010</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <strong>Tip Penting: Daftar Perniagaan Sebelum Beroperasi</strong>
+          Berniaga tanpa pendaftaran SSM boleh dikenakan denda sehingga RM50,000 atau penjara tidak melebihi 2 tahun di bawah Akta Pendaftaran Perniagaan 1956.
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end accordion -->
+</div>
+
+<footer>
+  <div style="max-width:860px;margin:0 auto;padding:0 20px;">
+    Nota Kursus DEE40252 — Asas Keusahawanan &nbsp;|&nbsp; Politeknik Malaysia &nbsp;|&nbsp; Semester 1, Sesi 2026/2027<br>
+    <span style="font-size:11px;">Made with IBM Bob</span>
+  </div>
+</footer>
+
+<script>
+function toggle(id) {
+  var el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

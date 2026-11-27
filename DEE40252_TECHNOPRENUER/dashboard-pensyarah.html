@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Pensyarah — Kursus Entrepreneur</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; background: #f0f2f5; color: #1f2328; font-size: 14px; line-height: 1.6; }
+  header { background: #1e3a5f; color: #fff; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { font-size: 20px; font-weight: 700; }
+  header span { font-size: 12px; opacity: .75; }
+  .badge { background: #3b82d4; color: #fff; border-radius: 20px; padding: 3px 12px; font-size: 12px; font-weight: 600; }
+  .container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+  .section-title { font-size: 15px; font-weight: 700; color: #1e3a5f; margin-bottom: 12px; border-left: 4px solid #3b82d4; padding-left: 10px; }
+  /* Stats Cards */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card { background: #fff; border-radius: 10px; padding: 18px 20px; border: 1px solid #e5e7eb; }
+  .stat-card .label { font-size: 12px; color: #57606a; margin-bottom: 6px; }
+  .stat-card .value { font-size: 28px; font-weight: 700; color: #1e3a5f; }
+  .stat-card .sub { font-size: 11px; color: #57606a; margin-top: 4px; }
+  .stat-card.green .value { color: #16a34a; }
+  .stat-card.orange .value { color: #d97706; }
+  .stat-card.red .value { color: #dc2626; }
+  /* Grid 2-col */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  .card { background: #fff; border-radius: 10px; padding: 20px; border: 1px solid #e5e7eb; }
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f7f8fa; color: #57606a; font-weight: 600; text-align: left; padding: 9px 12px; border-bottom: 1px solid #e5e7eb; }
+  td { padding: 9px 12px; border-bottom: 1px solid #f0f2f5; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f7f8fa; }
+  /* Progress bar */
+  .bar-wrap { background: #e5e7eb; border-radius: 999px; height: 8px; margin-top: 2px; }
+  .bar-fill { height: 8px; border-radius: 999px; }
+  .bar-green { background: #16a34a; }
+  .bar-blue { background: #3b82d4; }
+  .bar-orange { background: #d97706; }
+  .bar-red { background: #dc2626; }
+  /* Status pill */
+  .pill { border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 600; display: inline-block; }
+  .pill-green { background: #dcfce7; color: #16a34a; }
+  .pill-orange { background: #fef3c7; color: #d97706; }
+  .pill-red { background: #fee2e2; color: #dc2626; }
+  .pill-blue { background: #dbeafe; color: #2563eb; }
+  /* SVG Chart */
+  .chart-area { margin-top: 10px; }
+  svg text { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; }
+  footer { text-align: center; color: #57606a; font-size: 12px; padding: 24px 0 32px; border-top: 1px solid #e5e7eb; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div style="font-size:12px;opacity:.6;margin-bottom:2px;">DASHBOARD PENSYARAH</div>
+    <h1>Kursus ENT3101 — Asas Keusahawanan</h1>
+    <div style="font-size:12px;opacity:.7;margin-top:2px;">Semester 1, Sesi 2026/2027 &nbsp;|&nbsp; Pensyarah: Dr. Amirul Hisham</div>
+  </div>
+  <span class="badge">30 Pelajar Aktif</span>
+</header>
+
+<div class="container">
+
+  <!-- Stat Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="label">Jumlah Pelajar</div>
+      <div class="value">30</div>
+      <div class="sub">Sem 1, 2026/2027</div>
+    </div>
+    <div class="stat-card green">
+      <div class="label">Purata Markah Semasa</div>
+      <div class="value">72.4%</div>
+      <div class="sub">Daripada 4 tugasan</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="label">Tugasan Belum Hantar</div>
+      <div class="value">8</div>
+      <div class="sub">3 pelajar lagi</div>
+    </div>
+    <div class="stat-card red">
+      <div class="label">Kehadiran Rendah (&lt;80%)</div>
+      <div class="value">5</div>
+      <div class="sub">Perlu tindakan susulan</div>
+    </div>
+  </div>
+
+  <!-- Markah + Kemajuan Tugasan -->
+  <div class="grid2">
+
+    <!-- Markah Pelajar -->
+    <div class="card">
+      <div class="section-title">Markah Pelajar (10 Teratas)</div>
+      <table>
+        <thead>
+          <tr><th>Nama Pelajar</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>Purata</th><th>Gred</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Nurul Aina Binti Razak</td><td>88</td><td>82</td><td>90</td><td>85</td><td><strong>86.3</strong></td><td><span class="pill pill-green">A</span></td></tr>
+          <tr><td>Hafiz Bin Mohd Yusof</td><td>80</td><td>78</td><td>84</td><td>81</td><td><strong>80.8</strong></td><td><span class="pill pill-green">A-</span></td></tr>
+          <tr><td>Siti Mariam Bt Zulkifli</td><td>75</td><td>80</td><td>77</td><td>79</td><td><strong>77.8</strong></td><td><span class="pill pill-blue">B+</span></td></tr>
+          <tr><td>Ahmad Farid Bin Ismail</td><td>70</td><td>74</td><td>72</td><td>75</td><td><strong>72.8</strong></td><td><span class="pill pill-blue">B</span></td></tr>
+          <tr><td>Lim Wei Xiang</td><td>68</td><td>72</td><td>69</td><td>73</td><td><strong>70.5</strong></td><td><span class="pill pill-blue">B-</span></td></tr>
+          <tr><td>Nabilah Bt Mohd Nasir</td><td>65</td><td>68</td><td>70</td><td>66</td><td><strong>67.3</strong></td><td><span class="pill pill-orange">C+</span></td></tr>
+          <tr><td>Rajan A/L Murugan</td><td>60</td><td>63</td><td>65</td><td>62</td><td><strong>62.5</strong></td><td><span class="pill pill-orange">C</span></td></tr>
+          <tr><td>Fatin Zahirah Bt Azman</td><td>55</td><td>58</td><td>60</td><td>57</td><td><strong>57.5</strong></td><td><span class="pill pill-red">D</span></td></tr>
+          <tr><td>Mohd Aliff Bin Zainudin</td><td>50</td><td>55</td><td>52</td><td>54</td><td><strong>52.8</strong></td><td><span class="pill pill-red">D</span></td></tr>
+          <tr><td>Aishwarya A/P Suresh</td><td>45</td><td>50</td><td>48</td><td>52</td><td><strong>48.8</strong></td><td><span class="pill pill-red">F</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Kemajuan Tugasan -->
+    <div class="card">
+      <div class="section-title">Kemajuan Tugasan</div>
+      <table>
+        <thead>
+          <tr><th>Tugasan</th><th>Tarikh Akhir</th><th>Dihantar</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>T1: Analisis Pasaran</strong></td>
+            <td>15 Sep 2026</td>
+            <td>
+              30/30
+              <div class="bar-wrap"><div class="bar-fill bar-green" style="width:100%"></div></div>
+            </td>
+            <td><span class="pill pill-green">Selesai</span></td>
+          </tr>
+          <tr>
+            <td><strong>T2: Pelan Perniagaan</strong></td>
+            <td>15 Oct 2026</td>
+            <td>
+              28/30
+              <div class="bar-wrap"><div class="bar-fill bar-blue" style="width:93%"></div></div>
+            </td>
+            <td><span class="pill pill-blue">Hampir</span></td>
+          </tr>
+          <tr>
+            <td><strong>T3: Pembentangan Produk</strong></td>
+            <td>10 Nov 2026</td>
+            <td>
+              25/30
+              <div class="bar-wrap"><div class="bar-fill bar-orange" style="width:83%"></div></div>
+            </td>
+            <td><span class="pill pill-orange">Dalam Proses</span></td>
+          </tr>
+          <tr>
+            <td><strong>T4: Laporan Akhir</strong></td>
+            <td>5 Dec 2026</td>
+            <td>
+              19/30
+              <div class="bar-wrap"><div class="bar-fill bar-red" style="width:63%"></div></div>
+            </td>
+            <td><span class="pill pill-red">Belum Lengkap</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:24px;">
+        <div class="section-title">Taburan Gred Keseluruhan</div>
+        <svg class="chart-area" width="100%" height="160" viewBox="0 0 400 160">
+          <!-- A -->
+          <rect x="20" y="30" width="50" height="80" fill="#16a34a" rx="4"/>
+          <text x="45" y="25" text-anchor="middle" font-size="12" fill="#16a34a" font-weight="600">6</text>
+          <text x="45" y="125" text-anchor="middle" font-size="11" fill="#57606a">A</text>
+          <!-- B -->
+          <rect x="90" y="10" width="50" height="100" fill="#3b82d4" rx="4"/>
+          <text x="115" y="5" text-anchor="middle" font-size="12" fill="#3b82d4" font-weight="600">10</text>
+          <text x="115" y="125" text-anchor="middle" font-size="11" fill="#57606a">B</text>
+          <!-- C -->
+          <rect x="160" y="40" width="50" height="70" fill="#7c5cd8" rx="4"/>
+          <text x="185" y="35" text-anchor="middle" font-size="12" fill="#7c5cd8" font-weight="600">7</text>
+          <text x="185" y="125" text-anchor="middle" font-size="11" fill="#57606a">C</text>
+          <!-- D -->
+          <rect x="230" y="60" width="50" height="50" fill="#d97706" rx="4"/>
+          <text x="255" y="55" text-anchor="middle" font-size="12" fill="#d97706" font-weight="600">5</text>
+          <text x="255" y="125" text-anchor="middle" font-size="11" fill="#57606a">D</text>
+          <!-- F -->
+          <rect x="300" y="90" width="50" height="20" fill="#dc2626" rx="4"/>
+          <text x="325" y="85" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="600">2</text>
+          <text x="325" y="125" text-anchor="middle" font-size="11" fill="#57606a">F</text>
+          <!-- baseline -->
+          <line x1="10" y1="110" x2="390" y2="110" stroke="#e5e7eb" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jadual Kuliah -->
+  <div class="card" style="margin-bottom:28px;">
+    <div class="section-title">Jadual Kuliah Minggu Ini</div>
+    <table>
+      <thead>
+        <tr><th>Hari</th><th>Masa</th><th>Topik</th><th>Bilik</th><th>Kehadiran</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Isnin</td><td>08:00 — 10:00</td><td>Pemikiran Keusahawanan &amp; Peluang Perniagaan</td><td>DK3, Blok A</td><td><span class="pill pill-green">28/30</span></td></tr>
+        <tr><td>Rabu</td><td>10:00 — 12:00</td><td>Strategi Pemasaran Digital</td><td>DK3, Blok A</td><td><span class="pill pill-orange">25/30</span></td></tr>
+        <tr><td>Khamis</td><td>14:00 — 16:00</td><td>Pengurusan Kewangan Usahawan</td><td>Lab Komputer 2</td><td><span class="pill pill-green">29/30</span></td></tr>
+        <tr><td>Jumaat</td><td>09:00 — 11:00</td><td>Tutorial — Pembentangan Projek</td><td>DK5, Blok B</td><td><span class="pill pill-red">22/30</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pelajar Memerlukan Perhatian -->
+  <div class="card">
+    <div class="section-title">⚠ Pelajar Memerlukan Perhatian</div>
+    <table>
+      <thead>
+        <tr><th>Nama</th><th>Kehadiran</th><th>Tugasan Tertunggak</th><th>Markah Semasa</th><th>Tindakan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Aishwarya A/P Suresh</td><td><span class="pill pill-red">62%</span></td><td>T4</td><td>48.8%</td><td><span class="pill pill-orange">Hubungi Pelajar</span></td></tr>
+        <tr><td>Mohd Aliff Bin Zainudin</td><td><span class="pill pill-orange">75%</span></td><td>T3, T4</td><td>52.8%</td><td><span class="pill pill-orange">Sesi Kaunseling</span></td></tr>
+        <tr><td>Fatin Zahirah Bt Azman</td><td><span class="pill pill-orange">78%</span></td><td>T4</td><td>57.5%</td><td><span class="pill pill-blue">Pantau</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  <div style="max-width:1100px;margin:0 auto;padding:0 20px;">
+    Dashboard Pensyarah &mdash; ENT3101 Asas Keusahawanan &nbsp;|&nbsp; Semester 1, Sesi 2026/2027<br>
+    <span style="font-size:11px;">Made with IBM Bob</span>
+  </div>
+</footer>
+
+</body>
+</html>

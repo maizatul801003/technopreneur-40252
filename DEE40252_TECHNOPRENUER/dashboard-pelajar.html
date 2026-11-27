@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Pelajar — Kursus Entrepreneur</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; background: #f0f2f5; color: #1f2328; font-size: 14px; line-height: 1.6; }
+  header { background: #1e3a5f; color: #fff; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { font-size: 19px; font-weight: 700; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; background: #3b82d4; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+  .container { max-width: 900px; margin: 24px auto; padding: 0 20px; }
+  .section-title { font-size: 14px; font-weight: 700; color: #1e3a5f; margin-bottom: 12px; border-left: 4px solid #3b82d4; padding-left: 10px; }
+  /* Profile banner */
+  .profile-banner { background: #fff; border-radius: 10px; padding: 20px 24px; border: 1px solid #e5e7eb; display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+  .profile-info h2 { font-size: 17px; font-weight: 700; }
+  .profile-info p { font-size: 12px; color: #57606a; }
+  /* Stats */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+  .stat-card { background: #fff; border-radius: 10px; padding: 16px 18px; border: 1px solid #e5e7eb; }
+  .stat-card .label { font-size: 11px; color: #57606a; margin-bottom: 4px; }
+  .stat-card .value { font-size: 26px; font-weight: 700; color: #1e3a5f; }
+  .stat-card .sub { font-size: 11px; color: #57606a; margin-top: 2px; }
+  .stat-card.green .value { color: #16a34a; }
+  .stat-card.orange .value { color: #d97706; }
+  /* Cards */
+  .card { background: #fff; border-radius: 10px; padding: 20px; border: 1px solid #e5e7eb; margin-bottom: 20px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f7f8fa; color: #57606a; font-weight: 600; text-align: left; padding: 8px 12px; border-bottom: 1px solid #e5e7eb; }
+  td { padding: 9px 12px; border-bottom: 1px solid #f0f2f5; }
+  tr:last-child td { border-bottom: none; }
+  /* Progress */
+  .bar-wrap { background: #e5e7eb; border-radius: 999px; height: 10px; }
+  .bar-fill { height: 10px; border-radius: 999px; }
+  /* Pills */
+  .pill { border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 600; display: inline-block; }
+  .pill-green { background: #dcfce7; color: #16a34a; }
+  .pill-orange { background: #fef3c7; color: #d97706; }
+  .pill-red { background: #fee2e2; color: #dc2626; }
+  .pill-blue { background: #dbeafe; color: #2563eb; }
+  .pill-gray { background: #f3f4f6; color: #57606a; }
+  /* Score ring */
+  .score-ring { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 110px; height: 110px; border-radius: 50%; border: 8px solid #3b82d4; margin: 0 auto 10px; }
+  .score-ring .score-val { font-size: 26px; font-weight: 800; color: #1e3a5f; line-height: 1; }
+  .score-ring .score-lbl { font-size: 11px; color: #57606a; }
+  /* Jadual day pill */
+  .day-pill { background: #1e3a5f; color: #fff; border-radius: 6px; padding: 2px 10px; font-size: 11px; font-weight: 700; display: inline-block; }
+  footer { text-align: center; color: #57606a; font-size: 12px; padding: 24px 0 32px; border-top: 1px solid #e5e7eb; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div style="font-size:11px;opacity:.6;margin-bottom:2px;">DASHBOARD PELAJAR</div>
+    <h1>ENT3101 — Asas Keusahawanan</h1>
+    <div style="font-size:12px;opacity:.7;margin-top:2px;">Semester 1, Sesi 2026/2027</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div style="text-align:right;">
+      <div style="font-weight:600;font-size:14px;">Nurul Aina Binti Razak</div>
+      <div style="font-size:11px;opacity:.7;">2023456789 &nbsp;|&nbsp; Sek. Perniagaan</div>
+    </div>
+    <div class="avatar">NA</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card green">
+      <div class="label">Purata Markah</div>
+      <div class="value">86.3%</div>
+      <div class="sub">Gred A</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Kehadiran</div>
+      <div class="value">93%</div>
+      <div class="sub">28/30 kuliah</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="label">Tugasan Tertunggak</div>
+      <div class="value">1</div>
+      <div class="sub">T4 — Laporan Akhir</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Kedudukan Kelas</div>
+      <div class="value">#1</div>
+      <div class="sub">Daripada 30 pelajar</div>
+    </div>
+  </div>
+
+  <!-- Markah + Tugasan -->
+  <div class="grid2">
+
+    <!-- Markah per Tugasan -->
+    <div class="card">
+      <div class="section-title">Prestasi Tugasan Saya</div>
+      <div style="text-align:center;margin-bottom:16px;">
+        <div class="score-ring">
+          <div class="score-val">86.3</div>
+          <div class="score-lbl">Purata %</div>
+        </div>
+        <span class="pill pill-green" style="font-size:13px;padding:4px 16px;">Gred A</span>
+      </div>
+      <table>
+        <thead><tr><th>Tugasan</th><th>Markah</th><th>Daripada</th><th>%</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>T1 — Analisis Pasaran</td>
+            <td><strong>88</strong></td><td>100</td>
+            <td><span class="pill pill-green">88%</span></td>
+          </tr>
+          <tr>
+            <td>T2 — Pelan Perniagaan</td>
+            <td><strong>82</strong></td><td>100</td>
+            <td><span class="pill pill-green">82%</span></td>
+          </tr>
+          <tr>
+            <td>T3 — Pembentangan Produk</td>
+            <td><strong>90</strong></td><td>100</td>
+            <td><span class="pill pill-green">90%</span></td>
+          </tr>
+          <tr>
+            <td>T4 — Laporan Akhir</td>
+            <td style="color:#d97706;">Belum</td><td>100</td>
+            <td><span class="pill pill-orange">Belum Hantar</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#57606a;margin-bottom:4px;">
+          <span>Kemajuan Keseluruhan</span><span>75% selesai</span>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:75%;background:#3b82d4;"></div></div>
+      </div>
+    </div>
+
+    <!-- Senarai Tugasan -->
+    <div class="card">
+      <div class="section-title">Status Tugasan</div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:4px;">
+
+        <div style="border:1px solid #e5e7eb;border-radius:8px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>T1 — Analisis Pasaran</strong>
+            <span class="pill pill-green">Dihantar</span>
+          </div>
+          <div style="font-size:12px;color:#57606a;">Tarikh Akhir: 15 Sep 2026 &nbsp;|&nbsp; Dihantar: 12 Sep 2026</div>
+          <div style="font-size:12px;margin-top:4px;">Markah: <strong>88/100</strong> &nbsp;|&nbsp; Maklum balas: "Analisis terperinci dan sangat relevan."</div>
+        </div>
+
+        <div style="border:1px solid #e5e7eb;border-radius:8px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>T2 — Pelan Perniagaan</strong>
+            <span class="pill pill-green">Dihantar</span>
+          </div>
+          <div style="font-size:12px;color:#57606a;">Tarikh Akhir: 15 Oct 2026 &nbsp;|&nbsp; Dihantar: 14 Oct 2026</div>
+          <div style="font-size:12px;margin-top:4px;">Markah: <strong>82/100</strong> &nbsp;|&nbsp; Maklum balas: "Pelan baik, perlukan lebih detail kewangan."</div>
+        </div>
+
+        <div style="border:1px solid #e5e7eb;border-radius:8px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>T3 — Pembentangan Produk</strong>
+            <span class="pill pill-green">Dihantar</span>
+          </div>
+          <div style="font-size:12px;color:#57606a;">Tarikh Akhir: 10 Nov 2026 &nbsp;|&nbsp; Dihantar: 8 Nov 2026</div>
+          <div style="font-size:12px;margin-top:4px;">Markah: <strong>90/100</strong> &nbsp;|&nbsp; Maklum balas: "Pembentangan cemerlang dan berkeyakinan."</div>
+        </div>
+
+        <div style="border:1px solid #d97706;border-radius:8px;padding:14px;background:#fffbeb;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>T4 — Laporan Akhir</strong>
+            <span class="pill pill-orange">Belum Hantar</span>
+          </div>
+          <div style="font-size:12px;color:#d97706;font-weight:600;">⚠ Tarikh Akhir: 5 Dis 2026 &nbsp;|&nbsp; Baki: 8 hari</div>
+          <div style="font-size:12px;margin-top:4px;color:#57606a;">Laporan akhir projek keusahawanan — min. 3000 patah perkataan.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Jadual Kuliah -->
+  <div class="card">
+    <div class="section-title">Jadual Kuliah Mingguan</div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px;">
+
+      <div style="display:flex;align-items:flex-start;gap:16px;padding:12px;border-radius:8px;background:#f7f8fa;border:1px solid #e5e7eb;">
+        <div style="min-width:72px;text-align:center;"><span class="day-pill">ISNIN</span><div style="font-size:11px;color:#57606a;margin-top:4px;">08:00–10:00</div></div>
+        <div>
+          <div style="font-weight:600;">Pemikiran Keusahawanan &amp; Peluang Perniagaan</div>
+          <div style="font-size:12px;color:#57606a;">DK3, Blok A &nbsp;|&nbsp; Dr. Amirul Hisham</div>
+          <div style="margin-top:6px;"><span class="pill pill-green">Hadir</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:16px;padding:12px;border-radius:8px;background:#f7f8fa;border:1px solid #e5e7eb;">
+        <div style="min-width:72px;text-align:center;"><span class="day-pill">RABU</span><div style="font-size:11px;color:#57606a;margin-top:4px;">10:00–12:00</div></div>
+        <div>
+          <div style="font-weight:600;">Strategi Pemasaran Digital</div>
+          <div style="font-size:12px;color:#57606a;">DK3, Blok A &nbsp;|&nbsp; Dr. Amirul Hisham</div>
+          <div style="margin-top:6px;"><span class="pill pill-green">Hadir</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:16px;padding:12px;border-radius:8px;background:#f7f8fa;border:1px solid #e5e7eb;">
+        <div style="min-width:72px;text-align:center;"><span class="day-pill">KHAMIS</span><div style="font-size:11px;color:#57606a;margin-top:4px;">14:00–16:00</div></div>
+        <div>
+          <div style="font-weight:600;">Pengurusan Kewangan Usahawan</div>
+          <div style="font-size:12px;color:#57606a;">Lab Komputer 2 &nbsp;|&nbsp; Dr. Amirul Hisham</div>
+          <div style="margin-top:6px;"><span class="pill pill-green">Hadir</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:16px;padding:12px;border-radius:8px;background:#fff8f1;border:1px solid #fed7aa;">
+        <div style="min-width:72px;text-align:center;"><span class="day-pill">JUMAAT</span><div style="font-size:11px;color:#57606a;margin-top:4px;">09:00–11:00</div></div>
+        <div>
+          <div style="font-weight:600;">Tutorial — Pembentangan Projek</div>
+          <div style="font-size:12px;color:#57606a;">DK5, Blok B &nbsp;|&nbsp; Dr. Amirul Hisham</div>
+          <div style="margin-top:6px;"><span class="pill pill-orange">Tidak Hadir</span> <span style="font-size:11px;color:#57606a;">(2× tidak hadir — sila berjaga-jaga)</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Peringatan -->
+  <div class="card" style="border-left:4px solid #d97706;background:#fffbeb;">
+    <div class="section-title" style="border-left:none;padding-left:0;color:#d97706;">📌 Peringatan Penting</div>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+      <li style="font-size:13px;">🔴 <strong>T4 — Laporan Akhir</strong> perlu dihantar sebelum <strong>5 Dis 2026</strong>. Baki <strong>8 hari</strong>.</li>
+      <li style="font-size:13px;">🟡 Kehadiran Tutorial Jumaat anda di bawah tahap. Pastikan hadir pada sesi akan datang.</li>
+      <li style="font-size:13px;">🟢 Pembentangan Akhir Projek dijadualkan pada <strong>12 Dis 2026</strong> — sediakan slide.</li>
+    </ul>
+  </div>
+
+  <!-- Nota Kursus DEE40252 -->
+  <div class="card" style="margin-bottom:0;">
+    <div class="section-title">📚 Nota Kursus DEE40252 — Asas Keusahawanan</div>
+    <div style="font-size:12px;color:#57606a;margin-bottom:14px;">6 bab nota kuliah lengkap berdasarkan silibus politeknik Malaysia. Klik topik untuk buka nota.</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;background:#f7f8fa;border:1px solid #e5e7eb;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="background:#1e3a5f;color:#fff;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700;">B1</span>
+          <span style="font-size:13px;font-weight:600;">Konsep Keusahawanan</span>
+        </div>
+        <span class="pill pill-green">Selesai Dibaca</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;background:#f7f8fa;border:1px solid #e5e7eb;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="background:#1e3a5f;color:#fff;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700;">B2</span>
+          <span style="font-size:13px;font-weight:600;">Peluang Perniagaan &amp; Analisis SWOT</span>
+        </div>
+        <span class="pill pill-green">Selesai Dibaca</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;background:#f7f8fa;border:1px solid #e5e7eb;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="background:#1e3a5f;color:#fff;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700;">B3</span>
+          <span style="font-size:13px;font-weight:600;">Pelan Perniagaan</span>
+        </div>
+        <span class="pill pill-green">Selesai Dibaca</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;background:#f7f8fa;border:1px solid #e5e7eb;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="background:#1e3a5f;color:#fff;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700;">B4</span>
+          <span style="font-size:13px;font-weight:600;">Strategi Pemasaran (4P)</span>
+        </div>
+        <span class="pill pill-blue">Sedang Baca</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;background:#f7f8fa;border:1px solid #e5e7eb;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="background:#1e3a5f;color:#fff;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700;">B5</span>
+          <span style="font-size:13px;font-weight:600;">Pengurusan Kewangan Usahawan</span>
+        </div>
+        <span class="pill pill-gray">Belum Dibaca</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;background:#f7f8fa;border:1px solid #e5e7eb;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="background:#1e3a5f;color:#fff;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700;">B6</span>
+          <span style="font-size:13px;font-weight:600;">Undang-Undang Perniagaan &amp; SSM</span>
+        </div>
+        <span class="pill pill-gray">Belum Dibaca</span>
+      </div>
+
+    </div>
+
+    <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-size:12px;color:#57606a;">Kemajuan membaca: <strong>3/6 bab</strong> (50%)</div>
+      <div style="width:200px;">
+        <div style="background:#e5e7eb;border-radius:999px;height:8px;"><div style="width:50%;background:#3b82d4;height:8px;border-radius:999px;"></div></div>
+      </div>
+      <a href="nota-dee40252.html" style="background:#1e3a5f;color:#fff;border-radius:7px;padding:8px 18px;font-size:13px;font-weight:600;text-decoration:none;">Buka Nota Penuh →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div style="max-width:900px;margin:0 auto;padding:0 20px;">
+    Dashboard Pelajar &mdash; ENT3101 Asas Keusahawanan &nbsp;|&nbsp; Nurul Aina Binti Razak<br>
+    <span style="font-size:11px;">Made with IBM Bob</span>
+  </div>
+</footer>
+
+</body>
+</html>
